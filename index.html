@@ -286,18 +286,17 @@
       <div class="xi-section-label">TRABALHOS</div>
       <h2 class="xi-section-title">Alguns dos nossos clientes</h2>
     </div>
-    <div class="xi-clientes-carousel">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2025/04/logo7.jpg" alt="Cliente">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2023/03/votorantim.png" alt="Votorantim">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2025/04/logo2.jpg" alt="Cliente">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2023/03/mizu.png" alt="Mizu">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2025/04/logo6.jpg" alt="Cliente">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2025/04/logo5.jpg" alt="Cliente">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2025/04/logo9.jpg" alt="Cliente">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2025/04/logo1.jpg" alt="Cliente">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2025/04/logo8.jpg" alt="Cliente">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2025/04/logo3.jpg" alt="Cliente">
-      <img class="client-logo" src="https://xavierindustrial.com.br/wp-content/uploads/2025/04/logo4.jpg" alt="Cliente">
+    <div class="xi-clientes-carousel" aria-label="Clientes da Xavier Industrial">
+      <span class="client-name">Votorantim</span>
+      <span class="client-name">Votorantim Cimentos</span>
+      <span class="client-name">Mizu</span>
+      <span class="client-name">Liz Cimentos</span>
+      <span class="client-name">Lafarge</span>
+      <span class="client-name">Ciplan Cimento</span>
+      <span class="client-name">InterCement</span>
+      <span class="client-name">CSN Cimentos</span>
+      <span class="client-name">Cimento Nacional</span>
+      <span class="client-name">Lapa Vermelha</span>
     </div>
   </section>
 
@@ -343,36 +342,8 @@
     </div>
   </footer>
 
-  <!-- ── IntersectionObserver: logos clientes mobile ──
-       Aplica .is-visible quando cada .client-logo entra na viewport.
-       No mobile o CSS transiciona grayscale → color.
-       No desktop o CSS usa apenas hover (sem JS necessário). -->
   <script>
     (function () {
-      var isMobile = window.matchMedia('(max-width: 768px)');
-
-      function initLogoObserver() {
-        if (!isMobile.matches) return; // só atua no mobile
-
-        var logos = document.querySelectorAll('.client-logo');
-        if (!('IntersectionObserver' in window)) {
-          // fallback: mostra todas
-          logos.forEach(function (el) { el.classList.add('is-visible'); });
-          return;
-        }
-
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target); // ativa uma vez
-            }
-          });
-        }, { threshold: 0.2 });
-
-        logos.forEach(function (el) { observer.observe(el); });
-      }
-
       // IntersectionObserver: Animação de contagem de números
       function initCounters() {
         var counters = document.querySelectorAll('.counter');
@@ -412,15 +383,11 @@
 
       // Inicializa após DOM carregar
       if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initLogoObserver);
         document.addEventListener('DOMContentLoaded', initCounters);
       } else {
-        initLogoObserver();
         initCounters();
       }
 
-      // Re-verifica se a janela for redimensionada
-      isMobile.addEventListener('change', initLogoObserver);
     })();
   </script>
 

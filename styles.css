@@ -563,12 +563,14 @@ nav.xi-nav {
 .xi-clientes-header { text-align: center; max-width: 720px; margin: 0 auto 80px; }
 .xi-clientes-header .xi-section-label { justify-content: center; }
 .xi-clientes-header .xi-section-label::before { display: none; }
-.xi-clientes-carousel { display: flex; flex-wrap: wrap; justify-content: center; gap: 56px; max-width: 1200px; margin: 0 auto; align-items: center; }
-.client-logo { 
-  max-width: 150px; height: auto; mix-blend-mode: multiply; opacity: 0.5; filter: grayscale(100%); 
-  transition: all 0.4s ease; 
+.xi-clientes-carousel { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 1080px; margin: 0 auto; align-items: stretch; }
+.client-name {
+  display: flex; align-items: center; justify-content: center;
+  width: 190px; min-height: 78px; padding: 14px 18px;
+  background: var(--branco); border: 1px solid var(--borda-clara);
+  border-radius: 6px; color: var(--azul);
+  font-size: 18px; font-weight: 700; line-height: 1.2; text-align: center;
 }
-.client-logo:hover { opacity: 1; filter: grayscale(0%); transform: scale(1.08); }
 
 /* ══════════════════════════════════════
    SUBPÁGINAS
@@ -703,10 +705,8 @@ textarea.form-control { resize: vertical; min-height: 160px; }
   nav.xi-nav { padding: 0 4%; height: 72px; }
   .xi-nav-links { display: none; }
   .branch-grid { grid-template-columns: 1fr; gap: 40px; }
-  .client-logo { filter: grayscale(100%); opacity: 0.5; transition: filter 0.6s ease, opacity 0.6s ease; }
-  .client-logo.is-visible { filter: grayscale(0%); opacity: 1; }
-  .xi-clientes-carousel { gap: 32px; }
-  .client-logo { max-width: 120px; }
+  .xi-clientes-carousel { gap: 12px; }
+  .client-name { width: min(100%, 190px); min-height: 68px; font-size: 16px; }
 }
 
 /* ─── TABS INTERATIVAS DA HOMEPAGE ─── */

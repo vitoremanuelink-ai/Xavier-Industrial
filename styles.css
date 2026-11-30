@@ -569,23 +569,6 @@ nav.xi-nav {
   transition: all 0.4s ease; 
 }
 .client-logo:hover { opacity: 1; filter: grayscale(0%); transform: scale(1.08); }
-.client-name {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 180px;
-  min-height: 76px;
-  padding: 16px 28px;
-  border: 1px solid var(--borda-clara);
-  border-radius: 6px;
-  color: var(--azul);
-  background: var(--branco);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-align: center;
-}
-
 
 /* ══════════════════════════════════════
    SUBPÁGINAS

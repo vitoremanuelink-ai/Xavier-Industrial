@@ -306,6 +306,9 @@
         </div>
       </div>
     </div>
+    <button class="client-motion-toggle" type="button" aria-label="Pausar movimento das marcas" aria-pressed="false" onclick="const track=this.previousElementSibling.querySelector('.client-logo-track');const paused=track.classList.toggle('is-paused');this.setAttribute('aria-pressed',String(paused));this.setAttribute('aria-label',paused?'Retomar movimento das marcas':'Pausar movimento das marcas');this.firstElementChild.className=paused?'fas fa-play':'fas fa-pause';">
+      <i class="fas fa-pause" aria-hidden="true"></i>
+    </button>
   </section>
 
   <!-- FOOTER -->

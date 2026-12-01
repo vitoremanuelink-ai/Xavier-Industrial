@@ -574,6 +574,9 @@ nav.xi-nav {
 }
 .client-logo-track { display: flex; width: max-content; animation: client-logo-flow 36s linear infinite; }
 .xi-clientes-carousel:hover .client-logo-track { animation-play-state: paused; }
+.client-logo-track.is-paused { animation-play-state: paused; }
+.client-motion-toggle { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 12px max(0px, calc((100% - 1200px) / 2)) 0 auto; border: 0; background: transparent; color: var(--texto-medio); cursor: pointer; border-radius: 50%; }
+.client-motion-toggle:hover, .client-motion-toggle:focus-visible { color: var(--azul); background: var(--azul-suave); }
 .client-logo-set { display: flex; flex: none; gap: 24px; padding-right: 24px; }
 .client-logo-card {
   display: flex; align-items: center; justify-content: center; flex: none;
@@ -592,6 +595,7 @@ nav.xi-nav {
   .client-logo-track { display: block; width: 100%; animation: none; }
   .client-logo-set { flex-wrap: wrap; justify-content: center; width: 100%; padding-right: 0; }
   .client-logo-set[aria-hidden="true"] { display: none; }
+  .client-motion-toggle { display: none; }
   .client-logo-card img { transition: none; }
   .client-logo-card:hover img { transform: none; }
 }

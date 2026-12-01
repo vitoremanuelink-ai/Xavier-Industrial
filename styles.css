@@ -559,20 +559,46 @@ nav.xi-nav {
 
 
 /* ─── CLIENTES ─── */
-.xi-clientes { padding: 140px 5%; background: var(--cinza-claro); border-top: 1px solid var(--borda-clara); }
-.xi-clientes-header { text-align: center; max-width: 720px; margin: 0 auto 80px; }
+.xi-clientes {
+  padding: 112px 5% 120px;
+  background: linear-gradient(180deg, var(--cinza-claro) 0%, var(--branco) 100%);
+  border-top: 1px solid var(--borda-clara);
+}
+.xi-clientes-header { text-align: center; max-width: 720px; margin: 0 auto 52px; }
 .xi-clientes-header .xi-section-label { justify-content: center; }
 .xi-clientes-header .xi-section-label::before { display: none; }
-.xi-clientes-carousel { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 1080px; margin: 0 auto; align-items: stretch; }
-.client-logo-card {
-  display: flex; align-items: center; justify-content: center;
-  box-sizing: border-box; width: 226px; min-height: 112px; padding: 20px 22px;
-  background: var(--branco); border: 1px solid var(--borda-clara);
-  border-radius: 6px;
+.xi-clientes-carousel {
+  max-width: 1200px; margin: 0 auto; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
-.client-logo-card img { display: block; max-width: 100%; max-height: 72px; width: auto; height: auto; object-fit: contain; }
+.client-logo-track { display: flex; width: max-content; animation: client-logo-flow 36s linear infinite; }
+.xi-clientes-carousel:hover .client-logo-track { animation-play-state: paused; }
+.client-logo-track.is-paused { animation-play-state: paused; }
+.client-motion-toggle { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 12px max(0px, calc((100% - 1200px) / 2)) 0 auto; border: 0; background: transparent; color: var(--texto-medio); cursor: pointer; border-radius: 50%; }
+.client-motion-toggle:hover, .client-motion-toggle:focus-visible { color: var(--azul); background: var(--azul-suave); }
+.client-logo-set { display: flex; flex: none; gap: 24px; padding-right: 24px; }
+.client-logo-card {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  box-sizing: border-box; width: 190px; height: 104px; padding: 12px 14px;
+}
+.client-logo-card img {
+  display: block; max-width: 100%; max-height: 78px; width: auto; height: auto;
+  object-fit: contain; transition: transform 220ms ease;
+}
+.client-logo-card:hover img { transform: scale(1.06); }
 .client-logo-card img[hidden], .client-logo-fallback[hidden] { display: none; }
 .client-logo-fallback { color: var(--azul); font-size: 18px; font-weight: 700; text-align: center; }
+@keyframes client-logo-flow { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .xi-clientes-carousel { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .client-logo-track { display: block; width: 100%; animation: none; }
+  .client-logo-set { flex-wrap: wrap; justify-content: center; width: 100%; padding-right: 0; }
+  .client-logo-set[aria-hidden="true"] { display: none; }
+  .client-motion-toggle { display: none; }
+  .client-logo-card img { transition: none; }
+  .client-logo-card:hover img { transform: none; }
+}
 
 /* ══════════════════════════════════════
    SUBPÁGINAS
@@ -707,9 +733,11 @@ textarea.form-control { resize: vertical; min-height: 160px; }
   nav.xi-nav { padding: 0 4%; height: 72px; }
   .xi-nav-links { display: none; }
   .branch-grid { grid-template-columns: 1fr; gap: 40px; }
-  .xi-clientes-carousel { gap: 12px; }
-  .client-logo-card { width: min(100%, 190px); min-height: 96px; padding: 16px; }
-  .client-logo-card img { max-height: 64px; }
+  .xi-clientes { padding: 88px 4% 96px; }
+  .xi-clientes-header { margin-bottom: 40px; }
+  .client-logo-set { gap: 16px; padding-right: 16px; }
+  .client-logo-card { width: 168px; height: 88px; padding: 10px 12px; }
+  .client-logo-card img { max-height: 66px; }
   .client-logo-fallback { font-size: 16px; }
 }
 

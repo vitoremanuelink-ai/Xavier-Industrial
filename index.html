@@ -6,7 +6,7 @@
   <meta name="description" content="Xavier Industrial: fabricação e recuperação de componentes, metalização e serviços mecânico-industriais. Conheça a estrutura e as unidades da empresa.">
   <title>Xavier Industrial</title>
   <link rel="icon" href="img/xavier-favicon.png" sizes="32x32" />
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -311,6 +311,33 @@
     </button>
   </section>
 
+  <!-- ATUALIZAÇÕES -->
+  <section class="xi-updates" aria-labelledby="xi-updates-title">
+    <div class="xi-updates-inner">
+      <div class="xi-updates-intro">
+        <div class="xi-section-label">ACOMPANHE</div>
+        <h2 id="xi-updates-title" class="xi-section-title">Xavier em atividade</h2>
+        <p>Registros da nossa operação, estrutura e entregas, publicados nos canais oficiais.</p>
+        <div class="xi-updates-links" aria-label="Redes sociais da Xavier Industrial">
+          <a class="xi-updates-link xi-updates-link-primary" href="https://www.instagram.com/xavierindustrial/" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i> Seguir no Instagram <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a class="xi-updates-link" href="https://www.linkedin.com/in/xavier-industrial/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+          <a class="xi-updates-link" href="https://www.facebook.com/profile.php?id=61595223567686&amp;locale=pt_BR" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook</a>
+        </div>
+      </div>
+      <article class="xi-latest-post" id="xi-latest-post" hidden>
+        <a class="xi-latest-post-image-link" id="xi-latest-post-link" href="https://www.instagram.com/xavierindustrial/" target="_blank" rel="noopener noreferrer" aria-label="Ver publicação no Instagram">
+          <img id="xi-latest-post-image" alt="" loading="lazy" decoding="async">
+          <span class="xi-latest-post-media" id="xi-latest-post-media" hidden><i class="fas fa-play" aria-hidden="true"></i> Vídeo</span>
+        </a>
+        <div class="xi-latest-post-details">
+          <span class="xi-latest-post-eyebrow"><i class="fab fa-instagram" aria-hidden="true"></i> ÚLTIMA PUBLICAÇÃO <time id="xi-latest-post-date"></time></span>
+          <p id="xi-latest-post-caption"></p>
+          <a id="xi-latest-post-cta" href="https://www.instagram.com/xavierindustrial/" target="_blank" rel="noopener noreferrer">Ver publicação <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="xi-footer">
     <div class="xi-footer-inner">
@@ -402,5 +429,6 @@
     })();
   </script>
 
+  <script src="instagram-latest.js" defer></script>
 </body>
 </html>

@@ -9,7 +9,7 @@ module.exports = async function handler(req, res) {
   const token = process.env.INSTAGRAM_ACCESS_TOKEN;
   const instagramId = process.env.INSTAGRAM_ACCOUNT_ID;
   if (!token || !/^\d+$/.test(instagramId || '')) return res.status(503).json({ error: 'Integração não configurada' });
-  const url = new URL('https://graph.facebook.com/v27.0/' + instagramId + '/media');
+  const url = new URL('https://graph.instagram.com/v27.0/' + instagramId + '/media');
   url.searchParams.set('fields', 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp');
   url.searchParams.set('limit', '5');
   try {

@@ -1,7 +1,7 @@
 // Vercel Function: keep the Meta credential on the server.
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=3600');
+  res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=1800');
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
     return res.status(405).json({ error: 'Método não permitido' });
